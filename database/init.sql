@@ -18,7 +18,7 @@ CREATE TABLE users (
   email VARCHAR(150) NOT NULL UNIQUE,
   password VARCHAR(255) NOT NULL,
   prodi VARCHAR(150) NULL,
-  uts_start_date DATE NULL,
+  exam_start_date DATE NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -91,7 +91,7 @@ CREATE TABLE project_tasks (
 -- bcrypt hash for "pass123"
 SET @pw = '$2b$10$p1KUEYHlaGoR5JqCSdtEN.gWDhCktJoiP5sjquwRoLhBNMUeeJ7gq';
 
-INSERT INTO users (id, first_name, last_name, nickname, email, password, prodi, uts_start_date) VALUES
+INSERT INTO users (id, first_name, last_name, nickname, email, password, prodi, exam_start_date) VALUES
 (1, 'Budi',   'Santoso',  'budi',  'budi@mail.com',  @pw, 'Informatika', '2026-04-06'),
 (2, 'Siti',   'Aminah',   'siti',  'siti@mail.com',  @pw, 'Informatika', '2026-04-06'),
 (3, 'Andi',   'Pratama',  'andi',  'andi@mail.com',  @pw, 'Sistem Informasi', '2026-04-13'),
