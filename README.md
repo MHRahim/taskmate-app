@@ -19,7 +19,7 @@ taskmate-app/
 └── README.md
 ```
 
-## Menjalankan dengan Docker
+## Menjalankan dengan Docker (lokal)
 Pastikan Docker dan Docker Compose terpasang.
 
 ```bash
@@ -32,6 +32,15 @@ Layanan:
 - MySQL: localhost:3317 (user `root`, password `rootpassword`, db `taskmate`)
 
 Database akan otomatis dibuat dan di-seed dari `database/init.sql` saat container MySQL pertama kali dibuat.
+
+## Deploy di Vercel
+- Repo ini dikonfigurasi sebagai Vercel project multi-service (`vercel.json`): `frontend` (Vite) dan `backend` (Express).
+- Routing publik: `/api/*` -> `backend`, `/*` -> `frontend`.
+- Database: gunakan managed MySQL eksternal (konvensional di Vercel; Docker/MySQL container lokal tidak dipakai di Vercel). Rekomendasi gratis: **TiDB Cloud Serverless** (MySQL-compatible, works with `mysql2` + `database/init.sql`).
+  1. Buat cluster di https://tidbcloud.com (Serverless, free), lalu buat database (mis. `taskmate`) dan ambil connection string (MySQL).
+  2. Di Vercel set env: `DATABASE_URL` (connection string TiDB), `JWT_SECRET` (random), `DB_SSL=true`.
+  3. Jalankan `database/init.sql` sekali ke DB tersebut (TiDB SQL Editor / `mysql` client). Jika provider memakai nama DB fixed, sesuaikan 2 baris awal (`CREATE DATABASE`/`USE`).
+- `VITE_API_URL` opsional; default frontend memakai same-origin `/api`.
 
 ## Akun Seed
 - Email: `asya@student.ac.id`
